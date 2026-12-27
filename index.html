@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>🏮 南京跨年手账 · 12.31-01.03</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: #fff9f2;
+      background-image: radial-gradient(#ecdcc9 1px, transparent 1px);
+      background-size: 18px 18px;
+      color: #3a2e28;
+      overflow-x: hidden;
+    }
+    .app {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 14px 12px calc(44px + env(safe-area-inset-bottom));
+    }
+    .glass-card {
+      background: #ffffff;
+      border: 2px solid #f0e2d2;
+      border-radius: 22px;
+      box-shadow: 0 6px 0 #f2e4d5;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #ff7b6b 0%, #e5534b 100%);
+      border: 2px solid #c93d35;
+      box-shadow: 0 6px 0 #c93d35;
+      color: #fff;
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .pill-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .mini-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 14px;
+      padding: 8px 10px;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .mini-pill b { display: block; font-size: 11px; opacity: 0.9; margin-bottom: 2px; }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 2px 8px;
+      margin-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      flex: 0 0 auto;
+      background: #fff;
+      border: 2px solid #ecdcc9;
+      box-shadow: 0 3px 0 #ecdcc9;
+      color: #6b5a50;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .tab:active { transform: translateY(2px); box-shadow: 0 1px 0 #ecdcc9; }
+    .tab.active {
+      background: #3a2e28;
+      border-color: #3a2e28;
+      box-shadow: 0 3px 0 #1f1714;
+      color: #fff9f2;
+    }
+    .stop-card {
+      background: #fffdf9;
+      border: 1.5px solid #efe3d4;
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .stop-card:last-child { margin-bottom: 0; }
+    .stop-card.visited {
+      background: #f5fbf7;
+      border-color: #bde5c8;
+    }
+    .stop-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .stop-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .time-chip {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 8px;
+      background: #ffe8e2;
+      color: #c93d35;
+      flex-shrink: 0;
+    }
+    .stop-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #3a2e28;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+    .stop-badges {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .sym {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 7px;
+      background: #f3ebe1;
+      color: #6b5a50;
+    }
+    .sym.m1 { background: #dbeafe; color: #1d4ed8; }
+    .sym.m2 { background: #fee2e2; color: #b91c1c; }
+    .sym.ok { background: #dcfce7; color: #15803d; }
+    .sym.warn { background: #fef3c7; color: #b45309; }
+    .check-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #dfd0bf;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .stop-card.visited .check-btn {
+      background: #22c55e;
+      border-color: #22c55e;
+      color: #fff;
+    }
+    .stop-detail {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #ebdccc;
+      font-size: 12px;
+      color: #6b5a50;
+      line-height: 1.5;
+    }
+    .stop-card.open .stop-detail { display: block; }
+    .food-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 1.5px solid #ecdcc9;
+      background: #fffdf9;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 0 6px 6px 0;
+    }
+    .food-tag.active {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 6px;
+      font-size: 13px;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+    .check-row:hover { background: #fdf6ee; }
+    .check-row input { accent-color: #e5534b; width: 16px; height: 16px; }
+    .check-row.done span { text-decoration: line-through; color: #a8998c; }
+    .progress-bar {
+      height: 8px;
+      background: rgba(255,255,255,0.28);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #fde047;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Hero -->
+    <div class="hero">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:12px;font-weight:700;background:rgba(255,255,255,0.2);padding:3px 10px;border-radius:999px;">✨ 2026.12.31 – 2027.01.03</span>
+        <span id="progress-text" style="font-size:12px;font-weight:700;">打卡 0/11</span>
+      </div>
+      <h1 style="margin:8px 0 2px;font-size:21px;font-weight:800;">🏮 金陵跨年小手账</h1>
+      <p style="margin:0;font-size:12px;opacity:0.92;">糊糊 &amp; 男朋友的 4 天 3 晚 · 点卡片展开细节 / 点圆圈打卡</p>
+
+      <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+
+      <div class="pill-grid">
+        <div class="mini-pill"><b>🚄 去 · 12.31 G1015</b>09:00京南 → 13:25宁南</div>
+        <div class="mini-pill"><b>🚄 返 · 01.03 G522</b>16:10宁南 → 19:40京南</div>
+        <div class="mini-pill"><b>🏨 张府园站 ①口</b>中山南路234号</div>
+        <div class="mini-pill"><b>🎫 已锁门票</b>✅南博(1.2上午) · ✅中山陵</div>
+      </div>
+    </div>
+
+    <!-- Compact Interactive Metro SVG -->
+    <div class="glass-card" style="padding:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span style="font-size:13px;font-weight:800;">🚇 极简地铁方位</span>
+        <span style="font-size:11px;color:#8c7b6f;">切上方标签高亮当天的站</span>
+      </div>
+      <svg id="metro-svg" viewBox="0 0 500 165" style="width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg">
+        <line x1="25" y1="48" x2="475" y2="48" stroke="#60a5fa" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+        <path d="M 245 48 L 245 122 L 465 122" fill="none" stroke="#f87171" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+        <text x="12" y="34" font-size="11" font-weight="800" fill="#2563eb">1号线</text>
+        <text x="200" y="126" font-size="11" font-weight="800" fill="#dc2626">2号线</text>
+
+        <g class="st" data-days="2"><circle cx="48" cy="48" r="7" fill="#fff" stroke="#2563eb" stroke-width="3"/><text x="48" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#3a2e28">🐼红山</text></g>
+        <g class="st" data-days="2"><circle cx="115" cy="48" r="7" fill="#fff" stroke="#2563eb" stroke-width="3"/><text x="115" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#3a2e28">🌊玄武湖</text></g>
+        <g class="st" data-days="2"><circle cx="180" cy="48" r="7" fill="#fff" stroke="#2563eb" stroke-width="3"/><text x="180" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#3a2e28">🙏鸡鸣寺</text></g>
+        <g class="st" data-days="1,2,3,4"><circle cx="245" cy="48" r="8" fill="#fff" stroke="#7c3aed" stroke-width="3"/><text x="245" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#3a2e28">新街口</text></g>
+        <g class="st" data-days="1,2,3,4"><circle cx="315" cy="48" r="9" fill="#e5534b" stroke="#fde047" stroke-width="3"/><text x="315" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="#c93d35">🏨张府园</text></g>
+        <g class="st" data-days="1"><circle cx="385" cy="48" r="7" fill="#fff" stroke="#2563eb" stroke-width="3"/><text x="385" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#3a2e28">🏮老门东</text></g>
+        <g class="st" data-days="1,4"><circle cx="458" cy="48" r="7" fill="#fff" stroke="#16a34a" stroke-width="3"/><text x="458" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">🚄南站</text></g>
+
+        <g class="st" data-days="4"><circle cx="315" cy="122" r="7" fill="#fff" stroke="#dc2626" stroke-width="3"/><text x="315" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#3a2e28">🏛️大行宫</text></g>
+        <g class="st" data-days="3"><circle cx="385" cy="122" r="7" fill="#fff" stroke="#dc2626" stroke-width="3"/><text x="385" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#3a2e28">🏺南博</text></g>
+        <g class="st" data-days="3"><circle cx="455" cy="122" r="7" fill="#fff" stroke="#dc2626" stroke-width="3"/><text x="455" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#3a2e28">⛰️钟山</text></g>
+      </svg>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="1">D1 · 12.31 跨年</button>
+      <button class="tab" data-tab="2">D2 · 1.1 红山</button>
+      <button class="tab" data-tab="3">D3 · 1.2 南博</button>
+      <button class="tab" data-tab="4">D4 · 1.3 返程</button>
+      <button class="tab" data-tab="food">🍜 吃&amp;🎒</button>
+      <button class="tab" data-tab="all">全部</button>
+    </div>
+
+    <!-- Day 1 -->
+    <div class="glass-card day-panel" data-day="1">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span style="font-size:15px;font-weight:800;">🏮 Day 1 · 12.31 城南跨年</span>
+        <span class="sym m1">🚇 1号线南线</span>
+      </div>
+      <div class="stop-card" data-id="s1">
+        <div class="stop-top">
+          <div class="stop-left"><span class="time-chip">午后</span><span class="stop-name">🏨 张府园入住放行李</span></div>
+          <div class="stop-badges"><span class="sym m1">🚇1号线 6站</span><button class="check-btn" title="打卡">✓</button></div>
+        </div>
+        <div class="stop-detail">13:25 到南京南 → 1号线直达张府园 ①口（约20分），步行200m到酒店。</div>
+      </div>
+      <div class="stop-card" data-id="s2">
+        <div class="stop-top">
+          <div class="stop-left"><span class="time-chip">下午</span><span class="stop-name">🏮 老门东（+可选中华门）</span></div>
+          <div class="stop-badges"><span class="sym m1">🚇1站/步行</span><span class="sym">🥟小吃</span><button class="check-btn">✓</button></div>
+        </div>
+        <div class="stop-detail">三山街站下。青砖老街超好逛：小郑酥烧饼、梅花糕、烤鸭包、先锋书店老门东店。傍晚可顺步上中华门看日落。</div>
+      </div>
+      <div class="stop-card" data-id="s3">
+        <div class="stop-top">
+          <div class="stop-left"><span class="time-chip">夜晚</span><span class="stop-name">✨ 夫子庙 &amp; 秦淮河夜景</span></div>
+          <div class="stop-badges"><span class="sym">🌙亮灯看</span><button class="check-btn">✓</button></div>
+        </div>
+        <div class="stop-detail">天黑亮灯后步行过来！体力好可夜游 <b>中国科举博物馆</b>（地下展厅人少出片）。</div>
+      </div>
+      <div class="stop-card" data-id="s4">
+        <div class="stop-top">
+          <div class="stop-left"><span class="time-chip">跨夜</span><span class="stop-name">🎆 新街口 / 熙南里倒计时</span></div>
+          <div class="stop-badges"><span class="sym warn">⚠️人多步行回</span><button class="check-btn">✓</button></div>
+        </div>
+        <div class="stop-detail">就在酒店附近一两站内跨年，散场不怕打不到车，走回/骑车回酒店十来分钟。</div>
+      </div>
+    </div>
+
+    <!-- Day 2 -->
+    <div class="glass-card day-panel" data-day="2">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span style="font-size:15px;font-weight:800;">🐼 Day 2 · 1.1 动物园+落日</span>
+        <span class="sym m1">🚇 1号线北线直达</span>
+      </div>
+      <div class="stop-card" data-id="s5">
+        <div class="stop-top">
+          <div class="stop-left"><span class="time-chip">上午</span><span class="stop-name">🐼 红山森林动物园</span></div>
+          <div class="stop-badges"><span class="sym m1">🚇1号线直达</span><span class="sym ok">🌟主角</span><button class="check-btn">✓</button></div>
+        </div>
+        <div class="stop-detail">早起开园冲！张府园坐1号线约20分钟直达红山站①口。必看：考拉、大熊猫、狼馆、高黎贡、猫科馆、冈瓦纳。</div>
+      </div>
+      <div class="stop-card" data-id="s6">
+        <div class="stop-top">
+          <div class="stop-left"><span class="time-chip">下午</span><span class="stop-name">🙏 鸡鸣寺 → 🧱 明城墙 → 🌊 玄武湖</span></div>
+          <div class="stop-badges"><span class="sym warn">⏰17点前入寺</span><button class="check-btn">✓</button></div>
+        </div>
+        <div class="stop-detail">1号线坐回鼓楼/玄武门，<b>先逛鸡鸣寺</b>（防关门，求十八籽）→ 后门直接上 <b>台城明城墙</b> 看玄武湖日落 → 下湖边散步。</div>
+      </div>
+      <div class="stop-card" data-id="s7">
+        <div class="stop-top">
+          <div class="stop-left"><span class="time-chip">晚上</span><span class="stop-name">🍜 科巷美食街炫饭</span></div>
+          <div class="stop-badges"><span class="sym">🚶酒店旁</span><button class="check-btn">✓</button></div>
+        </div>
+        <div class="stop-detail">蛋黄肉松青团、鸿福面馆、草鸡蛋蛋糕、烤鸭，吃完溜达回张府园休息。</div>
+      </div>
+    </div>
+
+    <!-- Day 3 -->
+    <div class="glass-card day-panel" data-day="3">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span style="font-size:15px;font-weight:800;">🏺 Day 3 · 1.2 南博+钟山</span>
+        <span class="sym m2">🚇 1转2号线</span>
+      </div>
+      <div class="stop-card" data-id="s8">
+        <div class="stop-top">
+          <div class="stop-left"><span class="time-chip">上午</span><span class="stop-name">🏺 南京博物院</span></div>
+          <div class="stop-badges"><span class="sym ok">✅已约</span><span class="sym m2">🚇明故宫</span><button class="check-btn">✓</button></div>
+        </div>
+        <div class="stop-detail">新街口换2号线到明故宫站（共约20分）。带身份证！历史馆、特展馆、民国馆、非遗馆慢慢逛。</div>
+      </div>
+      <div class="stop-card" data-id="s9">
+        <div class="stop-top">
+          <div class="stop-left"><span class="time-chip">下午</span><span class="stop-name">⛰️ 美龄宫 → 中山陵 + 音乐台</span></div>
+          <div class="stop-badges"><span class="sym ok">✅已约</span><span class="sym warn">🚌坐观光车</span><button class="check-btn">✓</button></div>
+        </div>
+        <div class="stop-detail">2号线坐1站到苜蓿园/下马坊。假期景区管制别打车，买<b>景区观光车(10元/次)</b>串联三点，省掉灵谷寺不累！</div>
+      </div>
+    </div>
+
+    <!-- Day 4 -->
+    <div class="glass-card day-panel" data-day="4">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span style="font-size:15px;font-weight:800;">☕ Day 4 · 1.3 睡醒再走</span>
+        <span class="sym m1">🚄 16:10 南京南</span>
+      </div>
+      <div class="stop-card" data-id="s10">
+        <div class="stop-top">
+          <div class="stop-left"><span class="time-chip">上午</span><span class="stop-name">🏛️ 总统府/六朝博物馆 OR 朝天宫</span></div>
+          <div class="stop-badges"><span class="sym">😴自然醒</span><span class="sym">☕1912</span><button class="check-btn">✓</button></div>
+        </div>
+        <div class="stop-detail">退房寄存行李。大行宫（1站换1站）逛室内暖和的六朝博物馆/总统府+1912喝咖啡；或步行10分去朝天宫红墙+熙南里。</div>
+      </div>
+      <div class="stop-card" data-id="s11">
+        <div class="stop-top">
+          <div class="stop-left"><span class="time-chip">下午</span><span class="stop-name">🚄 拿行李 → 南京南站返京</span></div>
+          <div class="stop-badges"><span class="sym m1">🚇14:45出发</span><button class="check-btn">✓</button></div>
+        </div>
+        <div class="stop-detail">14:30回酒店取行李，张府园站坐1号线直达南京南站（约20分），稳稳赶 <b>16:10 G522</b> 回北京南！</div>
+      </div>
+    </div>
+
+    <!-- Food & Checklist -->
+    <div class="glass-card day-panel" data-day="food">
+      <div style="font-size:15px;font-weight:800;margin-bottom:10px;">🍜 点点看去哪吃</div>
+      <div id="food-tags">
+        <span class="food-tag" data-tip="📍 老字号/市区本帮菜（小厨娘、狮王府、巷子卤菜店可现斩半只当夜宵）">🦆 盐水鸭&amp;烤鸭</span>
+        <span class="food-tag" data-tip="📍 老门东 / 夫子庙 / 科巷都有，配酥烧饼绝配">🥣 鸭血粉丝汤</span>
+        <span class="food-tag" data-tip="📍 科巷必冲！豆沙/紫薯梅花糕、蛋黄肉松青团、草鸡蛋蛋糕">🥮 科巷甜点小吃</span>
+        <span class="food-tag" data-tip="📍 南京大牌档 / 小厨娘，豆浆山药熬得超绵密">🍵 美龄粥</span>
+        <span class="food-tag" data-tip="📍 老门东 &amp; 科巷早茶，先开窗喝汤再吃">🦀 蟹黄汤包</span>
+      </div>
+      <div id="food-tip" style="font-size:12px;background:#fff8eb;border:1px dashed #f59e0b;border-radius:12px;padding:8px 10px;color:#92400e;margin-top:4px;">
+        👆 点上面任意美食标签查看推荐地点
+      </div>
+
+      <div style="margin-top:14px;padding-top:12px;border-top:1.5px dashed #efe3d4;">
+        <div style="font-size:15px;font-weight:800;margin-bottom:6px;">🎒 行前小清单</div>
+        <div id="pack-list">
+          <label class="check-row"><input type="checkbox" data-p="p1" checked/><span>🎫 南博(1.2上午) &amp; 中山陵已约，带<b>身份证原件</b></span></label>
+          <label class="check-row"><input type="checkbox" data-p="p2"/><span>🚇 支付宝提前领「南京地铁电子卡」</span></label>
+          <label class="check-row"><input type="checkbox" data-p="p3"/><span>🧤 0–8°C湿冷：羽绒服 + 围巾 + 暖宝宝 + 舒服鞋子</span></label>
+          <label class="check-row"><input type="checkbox" data-p="p4"/><span>🔋 充电宝 + 学生证（部分景点半价）</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.day-panel');
+    const stations = document.querySelectorAll('#metro-svg .st');
+
+    function setTab(id) {
+      tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === id));
+      panels.forEach(p => {
+        p.style.display = (id === 'all' || p.dataset.day === id) ? 'block' : 'none';
+      });
+      stations.forEach(s => {
+        if (id === 'all' || id === 'food') { s.style.opacity = '1'; return; }
+        s.style.opacity = (s.dataset.days || '').split(',').includes(id) ? '1' : '0.25';
+      });
+    }
+    tabs.forEach(t => t.addEventListener('click', () => setTab(t.dataset.tab)));
+    setTab('1');
+
+    // Expandable stop cards + check-in
+    const stops = document.querySelectorAll('.stop-card');
+    function updateProgress() {
+      const done = document.querySelectorAll('.stop-card.visited').length;
+      document.getElementById('progress-text').textContent = `打卡 ${done}/${stops.length}`;
+      document.getElementById('progress-fill').style.width = `${(done / stops.length) * 100}%`;
+    }
+    stops.forEach(card => {
+      const id = card.dataset.id;
+      if (localStorage.getItem('nj27_v_' + id) === '1') card.classList.add('visited');
+      card.addEventListener('click', e => {
+        if (e.target.closest('.check-btn')) {
+          e.stopPropagation();
+          card.classList.toggle('visited');
+          localStorage.setItem('nj27_v_' + id, card.classList.contains('visited') ? '1' : '0');
+          updateProgress();
+        } else {
+          card.classList.toggle('open');
+        }
+      });
+    });
+    updateProgress();
+
+    // Food tags
+    document.querySelectorAll('.food-tag').forEach(tag => {
+      tag.addEventListener('click', () => {
+        document.querySelectorAll('.food-tag').forEach(x => x.classList.remove('active'));
+        tag.classList.add('active');
+        document.getElementById('food-tip').textContent = tag.dataset.tip;
+      });
+    });
+
+    // Packing list
+    document.querySelectorAll('#pack-list input').forEach(cb => {
+      const saved = localStorage.getItem('nj27_p_' + cb.dataset.p);
+      if (saved !== null) cb.checked = saved === '1';
+      cb.closest('.check-row').classList.toggle('done', cb.checked);
+      cb.addEventListener('change', () => {
+        localStorage.setItem('nj27_p_' + cb.dataset.p, cb.checked ? '1' : '0');
+        cb.closest('.check-row').classList.toggle('done', cb.checked);
+      });
+    });
+  </script>
+</body>
+</html>
